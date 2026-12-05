@@ -2,53 +2,100 @@
 les .clan_template partout sont nécessaires pour que le code
 ne réécrive pas les autres codes CSS du forum.
 */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat&display=swap');
 
 .clan_template{
-  position:relative;
   max-width:600px;
   margin:auto;
   padding:12px;
   border:3px solid var(--couleur_cadres_titres);
-  background:
-    linear-gradient(rgba(13,10,12,.88), rgba(13,10,12,.88)),
-    url(https://i.imgur.com/ZtVXDpr.jpeg) center/cover no-repeat,
-    #0d0a0c;
+  background:linear-gradient(rgba(13,10,12,.88), rgba(13,10,12,.88)), url(https://i.imgur.com/ZtVXDpr.jpeg) center/cover;
   font:13px/1.6 'Montserrat',sans-serif;
   color:#c9b99a;
 }
 
+/* image à gauche, titre + logo empilés à droite.
+   Les lignes 1fr en haut et en bas gardent le bloc titre+logo centré,
+   quelle que soit la longueur du titre. */
 .clan_template .entete{
-  display:flex;
-  align-items:center;
-  gap:20px;
+  display:grid;
+  grid-template-columns:60% minmax(0,1fr);
+  grid-template-rows:1fr auto auto 1fr;
+  column-gap:20px;
+  min-height:190px;
 }
+/* marges négatives = collée au cadre ; masque = fondu à droite et en bas
+   height:0 + min-height:100% = l'image s'étire à la hauteur de l'en-tête */
 .clan_template .main_image{
-  width:80%;
-  height:190px;
+  grid-row:1 / -1;
+  margin:-12px 0 0 -12px;
+  width:calc(100% + 12px);
+  height:0;
+  min-height:calc(100% + 12px);
   object-fit:cover;
+  -webkit-mask:linear-gradient(to right, #000 70%, transparent), linear-gradient(to bottom, #000 80%, transparent);
+  -webkit-mask-composite:source-in;
+  mask:linear-gradient(to right, #000 70%, transparent), linear-gradient(to bottom, #000 80%, transparent);
+  mask-composite:intersect;
 }
 .clan_template .titre{
-  font:400 34px/1.1 'Bebas Neue',sans-serif;
+  grid-column:2;
+  grid-row:2;
+  margin:0;
+  font:700 22px/1.2 'Cinzel',serif;
   color:var(--couleur_cadres_titres);
   text-align:center;
+  overflow-wrap:break-word;
 }
+.clan_template .logo_clan{
+  grid-column:2;
+  grid-row:3;
+  width:70px;
+  justify-self:center;
+  margin-top:10px;
+  z-index:1; /* devant les nuages */
+}
+/* nuages décoratifs autour du logo (même case de grille que le logo) */
+.clan_template .entete::before,
+.clan_template .entete::after{
+  content:"";
+  grid-column:2;
+  grid-row:3;
+  width:60px;
+  height:40px;
+  /* le PNG sert de pochoir : sa forme découpe un aplat de la couleur du cadre */
+  background:var(--couleur_cadres_titres);
+  -webkit-mask:center/contain no-repeat;
+  mask:center/contain no-repeat;
+  justify-self:center;
+}
+/* translateX = décalage depuis le centre du logo (plus petit = plus caché derrière) */
+.clan_template .entete::before{
+  -webkit-mask-image:url(https://i.imgur.com/Ushqwip.png);
+  mask-image:url(https://i.imgur.com/Ushqwip.png);
+  align-self:end;
+  transform:translateX(-45px);
+}
+.clan_template .entete::after{
+  -webkit-mask-image:url(https://i.imgur.com/qQFwZHW.png);
+  mask-image:url(https://i.imgur.com/qQFwZHW.png);
+  align-self:start;
+  transform:translateX(45px);
+}
+
 .clan_template .infos{
-  display:flex;
-  justify-content:center;
-  gap:30px;
+  text-align:center;
   border-top:2px solid var(--couleur_cadres_titres);
   padding:10px;
   font-size:11px;
 }
-.clan_template .partenaire{
+.clan_template .partenaire,
+.clan_template .dialogue_autre{
   color:var(--couleur_cadres_titres);
 }
 .clan_template .couleur_perso,
 .clan_template .dialogue{
   color:var(--couleur_perso);
-}
-.clan_template .dialogue_autre{
-  color:var(--couleur_cadres_titres);
 }
 .clan_template .texte{
   text-align:justify;
