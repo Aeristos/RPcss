@@ -2,6 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Aboreto&family=Montserrat&display=swap');
 
 .clan_template{
+  position:relative; /* repère pour la signature */
   max-width:600px;
   margin:auto;
   padding:12px;
@@ -91,4 +92,17 @@
   margin:5px 15px 10px; /* espace entre le bloc et le cadre */
   padding:15px 20px;    /* espace entre le bloc et le texte */
   background:rgba(0,0,0,.35);
+}
+/* signature incrustée dans la bordure du bas, à droite */
+.clan_template::after{
+  content:"Code design fait par : Gwen/Junshin Kirigami";
+  position:absolute;
+  bottom:0;
+  right:25px;
+  translate:0 55%;
+  padding:0 8px;
+  background:#0d0a0c;
+  font:9px 'Aboreto',sans-serif;
+  letter-spacing:3px;
+  color:var(--couleur_cadres_titres);
 }
