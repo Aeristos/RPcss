@@ -1,7 +1,7 @@
-/* Clan Template CSS — tout est préfixé .clan_template pour ne pas toucher au CSS du forum */
+/* Clan Template CSS — tout est préfixé .snj_clan_template pour ne pas toucher au CSS du forum */
 @import url('https://fonts.googleapis.com/css2?family=Aboreto&family=Montserrat&display=swap');
 
-.clan_template{
+.snj_clan_template{
   position:relative; /* repère pour la signature */
   max-width:600px;
   margin:auto;
@@ -13,7 +13,7 @@
 }
 
 /* image à gauche ; à droite, titre + logo centrés verticalement */
-.clan_template .entete{
+.snj_clan_template .snj_entete{
   display:grid;
   grid-template-columns:60% minmax(0,1fr);
   grid-template-rows:minmax(15px,1fr) auto auto minmax(15px,1fr);
@@ -23,7 +23,7 @@
   padding-right:15px; /* titre aligné sur le bout du trait */
 }
 /* collée au cadre, s'étire à la hauteur de l'en-tête, fondu à droite et en bas */
-.clan_template .main_image{
+.snj_clan_template .snj_main_image{
   grid-row:1 / -1;
   margin-left:-12px;
   width:calc(100% + 12px);
@@ -33,7 +33,7 @@
   mask:linear-gradient(to right, #000 65%, transparent);
   mask-composite:intersect;
 }
-.clan_template .titre{
+.snj_clan_template .snj_titre{
   grid-column:2;
   grid-row:2;
   margin:0;
@@ -42,7 +42,7 @@
   text-align:center;
   overflow-wrap:break-word;
 }
-.clan_template .logo_clan{
+.snj_clan_template .snj_logo_clan{
   grid-column:2;
   grid-row:3;
   width:50px;
@@ -51,8 +51,8 @@
   z-index:1;
 }
 /* nuages derrière le logo, colorés via masque */
-.clan_template .entete::before,
-.clan_template .entete::after{
+.snj_clan_template .snj_entete::before,
+.snj_clan_template .snj_entete::after{
   content:"";
   grid-column:2;
   grid-row:3;
@@ -61,40 +61,40 @@
   height:30px;
   background:var(--couleur_cadres_titres);
 }
-.clan_template .entete::before{
+.snj_clan_template .snj_entete::before{
   mask:url(https://i.imgur.com/Ushqwip.png) center/contain no-repeat;
   align-self:end;
   translate:-36px 5px; /* horizontal, vertical */
 }
-.clan_template .entete::after{
+.snj_clan_template .snj_entete::after{
   mask:url(https://i.imgur.com/qQFwZHW.png) center/contain no-repeat;
   align-self:start;
   translate:33px 7px;
 }
 
-.clan_template .infos{
+.snj_clan_template .snj_infos{
   text-align:center;
   border-top:2px solid var(--couleur_cadres_titres);
-  margin:0 15px; /* même marge que .texte → trait aussi large que son fond */
+  margin:0 15px; /* même marge que .snj_texte → trait aussi large que son fond */
   padding:10px;
   font-size:11px;
 }
-.clan_template .partenaire,
-.clan_template .dialogue_autre{
+.snj_clan_template .snj_partenaire,
+.snj_clan_template .snj_dialogue_autre{
   color:var(--couleur_cadres_titres);
 }
-.clan_template .couleur_perso,
-.clan_template .dialogue{
+.snj_clan_template .snj_couleur_perso,
+.snj_clan_template .snj_dialogue{
   color:var(--couleur_perso);
 }
-.clan_template .texte{
+.snj_clan_template .snj_texte{
   text-align:justify;
   margin:5px 15px 10px; /* espace entre le bloc et le cadre */
   padding:15px 20px;    /* espace entre le bloc et le texte */
   background:rgba(0,0,0,.35);
 }
 /* signature incrustée dans la bordure du bas, à droite */
-.clan_template::after{
+.snj_clan_template::after{
   content:"Code design fait par : Gwen/Junshin Kirigami";
   position:absolute;
   bottom:0;
