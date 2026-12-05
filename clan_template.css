@@ -1,48 +1,44 @@
-/* Clan Template CSS
-les .clan_template partout sont nécessaires pour que le code
-ne réécrive pas les autres codes CSS du forum.
-*/
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat&display=swap');
+/* Clan Template CSS — tout est préfixé .clan_template pour ne pas toucher au CSS du forum */
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Text:wght@500&family=Montserrat&display=swap');
 
 .clan_template{
   max-width:600px;
   margin:auto;
   padding:12px;
   border:3px solid var(--couleur_cadres_titres);
-  background:linear-gradient(rgba(13,10,12,.88), rgba(13,10,12,.88)), url(https://i.imgur.com/ZtVXDpr.jpeg) center/cover;
+  background:linear-gradient(rgba(13,10,12,.95), rgba(13,10,12,.80)), url(https://i.imgur.com/ZtVXDpr.jpeg) center/cover;
   font:13px/1.6 'Montserrat',sans-serif;
   color:#c9b99a;
 }
 
-/* image à gauche, titre + logo empilés à droite.
-   Les lignes 1fr en haut et en bas gardent le bloc titre+logo centré,
-   quelle que soit la longueur du titre. */
+/* image à gauche ; à droite, titre + logo centrés verticalement */
 .clan_template .entete{
   display:grid;
   grid-template-columns:60% minmax(0,1fr);
-  grid-template-rows:1fr auto auto 1fr;
+  grid-template-rows:minmax(15px,1fr) auto auto minmax(15px,1fr);
   column-gap:20px;
   min-height:190px;
+  margin-top:-12px; /* part du haut du cadre : titre+logo centrés entre le cadre et le trait */
+  padding-right:15px; /* titre aligné sur le bout du trait */
 }
-/* marges négatives = collée au cadre ; masque = fondu à droite et en bas
-   height:0 + min-height:100% = l'image s'étire à la hauteur de l'en-tête */
+/* collée au cadre, s'étire à la hauteur de l'en-tête, fondu à droite et en bas */
 .clan_template .main_image{
   grid-row:1 / -1;
-  margin:-12px 0 0 -12px;
+  margin-left:-12px;
   width:calc(100% + 12px);
   height:0;
-  min-height:calc(100% + 12px);
+  min-height:100%;
   object-fit:cover;
-  -webkit-mask:linear-gradient(to right, #000 70%, transparent), linear-gradient(to bottom, #000 80%, transparent);
-  -webkit-mask-composite:source-in;
-  mask:linear-gradient(to right, #000 70%, transparent), linear-gradient(to bottom, #000 80%, transparent);
+  mask:linear-gradient(to right, #000 70%, transparent), linear-gradient(#000 80%, transparent);
   mask-composite:intersect;
 }
 .clan_template .titre{
   grid-column:2;
   grid-row:2;
   margin:0;
-  font:700 22px/1.2 'Cinzel',serif;
+  font:500 28px/1.1 'Big Shoulders Stencil Text',sans-serif;
+  text-transform:uppercase;
+  letter-spacing:1px;
   color:var(--couleur_cadres_titres);
   text-align:center;
   overflow-wrap:break-word;
@@ -53,39 +49,34 @@ ne réécrive pas les autres codes CSS du forum.
   width:70px;
   justify-self:center;
   margin-top:10px;
-  z-index:1; /* devant les nuages */
+  z-index:1;
 }
-/* nuages décoratifs autour du logo (même case de grille que le logo) */
+/* nuages derrière le logo, colorés via masque */
 .clan_template .entete::before,
 .clan_template .entete::after{
   content:"";
   grid-column:2;
   grid-row:3;
+  justify-self:center;
   width:60px;
   height:40px;
-  /* le PNG sert de pochoir : sa forme découpe un aplat de la couleur du cadre */
   background:var(--couleur_cadres_titres);
-  -webkit-mask:center/contain no-repeat;
-  mask:center/contain no-repeat;
-  justify-self:center;
 }
-/* translateX = décalage depuis le centre du logo (plus petit = plus caché derrière) */
 .clan_template .entete::before{
-  -webkit-mask-image:url(https://i.imgur.com/Ushqwip.png);
-  mask-image:url(https://i.imgur.com/Ushqwip.png);
+  mask:url(https://i.imgur.com/Ushqwip.png) center/contain no-repeat;
   align-self:end;
-  transform:translateX(-45px);
+  translate:-45px;
 }
 .clan_template .entete::after{
-  -webkit-mask-image:url(https://i.imgur.com/qQFwZHW.png);
-  mask-image:url(https://i.imgur.com/qQFwZHW.png);
+  mask:url(https://i.imgur.com/qQFwZHW.png) center/contain no-repeat;
   align-self:start;
-  transform:translateX(45px);
+  translate:45px;
 }
 
 .clan_template .infos{
   text-align:center;
   border-top:2px solid var(--couleur_cadres_titres);
+  margin:0 15px; /* même marge que .texte → trait aussi large que son fond */
   padding:10px;
   font-size:11px;
 }
@@ -99,5 +90,7 @@ ne réécrive pas les autres codes CSS du forum.
 }
 .clan_template .texte{
   text-align:justify;
-  padding:0 30px;
+  margin:5px 15px 10px; /* espace entre le bloc et le cadre */
+  padding:15px 20px;    /* espace entre le bloc et le texte */
+  background:rgba(0,0,0,.35);
 }
