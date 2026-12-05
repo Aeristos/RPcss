@@ -29,7 +29,7 @@
   height:0;
   min-height:100%;
   object-fit:cover;
-  mask:linear-gradient(to right, #000 70%, transparent), linear-gradient(#000 80%, transparent);
+  mask:linear-gradient(to right, #000 70%, transparent);
   mask-composite:intersect;
 }
 .clan_template .titre{
