@@ -1,5 +1,5 @@
 /* Clan Template CSS — tout est préfixé .clan_template pour ne pas toucher au CSS du forum */
-@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Text:wght@500&family=Montserrat&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Aboreto&family=Montserrat&display=swap');
 
 .clan_template{
   max-width:600px;
@@ -29,16 +29,14 @@
   height:0;
   min-height:100%;
   object-fit:cover;
-  mask:linear-gradient(to right, #000 70%, transparent);
+  mask:linear-gradient(to right, #000 65%, transparent);
   mask-composite:intersect;
 }
 .clan_template .titre{
   grid-column:2;
   grid-row:2;
   margin:0;
-  font:500 28px/1.1 'Big Shoulders Stencil Text',sans-serif;
-  text-transform:uppercase;
-  letter-spacing:1px;
+  font:20px/1.25 'Aboreto',sans-serif;
   color:var(--couleur_cadres_titres);
   text-align:center;
   overflow-wrap:break-word;
@@ -46,9 +44,9 @@
 .clan_template .logo_clan{
   grid-column:2;
   grid-row:3;
-  width:70px;
+  width:50px;
   justify-self:center;
-  margin-top:10px;
+  margin-top:15px;
   z-index:1;
 }
 /* nuages derrière le logo, colorés via masque */
@@ -58,19 +56,19 @@
   grid-column:2;
   grid-row:3;
   justify-self:center;
-  width:60px;
-  height:40px;
+  width:45px;
+  height:30px;
   background:var(--couleur_cadres_titres);
 }
 .clan_template .entete::before{
   mask:url(https://i.imgur.com/Ushqwip.png) center/contain no-repeat;
   align-self:end;
-  translate:-45px;
+  translate:-36px 5px; /* horizontal, vertical */
 }
 .clan_template .entete::after{
   mask:url(https://i.imgur.com/qQFwZHW.png) center/contain no-repeat;
   align-self:start;
-  translate:45px;
+  translate:33px 7px;
 }
 
 .clan_template .infos{
