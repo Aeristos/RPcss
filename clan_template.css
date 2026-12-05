@@ -4,8 +4,6 @@ ne réécrive pas les autres codes CSS du forum.
 */
 
 .clan_template{
-  --couleur_perso:#7057FA;
-  --couleur_cadres_titres:#b08d3e;
   position:relative;
   max-width:600px;
   margin:auto;
