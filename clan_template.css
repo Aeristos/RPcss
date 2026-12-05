@@ -1,43 +1,58 @@
+/* Clan Template CSS
+les .clan_template partout sont nécessaires pour que le code
+ne réécrive pas les autres codes CSS du forum.
+*/
+
 .clan_template{
-  --or:#b08d3e;
-  max-width:600
-    px;margin:auto;
+  --couleur_perso:#7057FA;
+  --couleur_cadres_titres:#b08d3e;
+  position:relative;
+  max-width:600px;
+  margin:auto;
   padding:12px;
-  border:3px 
-  solid var(--or);
-  background:#0d0a0c url(URL_FOND) bottom/cover;font:13px/1.6 'Montserrat',sans-serif;color:#c9b99a}
+  border:3px solid var(--couleur_cadres_titres);
+  background:
+    linear-gradient(rgba(13,10,12,.88), rgba(13,10,12,.88)),
+    url(https://i.imgur.com/ZtVXDpr.jpeg) center/cover no-repeat,
+    #0d0a0c;
+  font:13px/1.6 'Montserrat',sans-serif;
+  color:#c9b99a;
+}
 
 .clan_template .entete{
   display:flex;
   align-items:center;
-  gap:20px
+  gap:20px;
 }
-.clan_template .image{
-  width:65%;
+.clan_template .main_image{
+  width:80%;
   height:190px;
-  object-fit:cover
+  object-fit:cover;
 }
 .clan_template .titre{
   font:400 34px/1.1 'Bebas Neue',sans-serif;
-  color:var(--or);
-  text-align:center
+  color:var(--couleur_cadres_titres);
+  text-align:center;
 }
 .clan_template .infos{
   display:flex;
   justify-content:center;
   gap:30px;
-  border-top:2px solid var(--or);
-  padding:10px;font-size:11px}
-.clan_template .partenaire{
-  color:var(--or)
+  border-top:2px solid var(--couleur_cadres_titres);
+  padding:10px;
+  font-size:11px;
 }
-.clan_template .couleur,.clan_template .dialogue{
-  color:var(--couleur)
+.clan_template .partenaire{
+  color:var(--couleur_cadres_titres);
+}
+.clan_template .couleur_perso,
+.clan_template .dialogue{
+  color:var(--couleur_perso);
 }
 .clan_template .dialogue_autre{
-  color:#d99a2b
+  color:var(--couleur_cadres_titres);
 }
 .clan_template .texte{
   text-align:justify;
-  padding:0 30px
+  padding:0 30px;
 }
